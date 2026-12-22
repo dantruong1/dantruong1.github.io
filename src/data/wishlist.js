@@ -142,4 +142,17 @@ export const WISHLIST_ITEMS = [
     badge: { label: 'Size 9 · Mocha', emoji: '👞', variant: 'terracotta' },
     isTopPriority: false,
   },
+  {
+    id: 'levis-555-relaxed-straight-dark-wash',
+    name: "555™ Relaxed Straight Men's Jeans",
+    brand: "Levi's",
+    price: 110,
+    priceDisplay: '$110',
+    note: 'Waist 31 · Length 32 · Dark Wash',
+    description: 'Vintage-inspired dark wash jeans with extra room through the seat and a straight leg.',
+    imageUrl: 'https://lscoglobal.scene7.com/is/image/lscoglobal/MB_000LO-0000_LSE_CM_DA?wid=800&fmt=jpeg',
+    purchaseUrl: 'https://www.levi.com/US/en_US/clothing/men/jeans/relaxed/555TM-relaxed-straight-mens-jeans/p/000LO0000',
+    badge: { label: 'W31 × L32', emoji: '👖', variant: 'matcha' },
+    isTopPriority: false,
+  },
 ];
