@@ -27,9 +27,8 @@ function createCustomMarkerIcon(category, isSelected) {
   const iconMap = {
     cafes: '☕',
     food: '🍜',
-    views: '🌉',
+    activities: '🌉',
     drinks: '🍸',
-    arts: '🎨',
   };
   const emoji = iconMap[category] || '📍';
   const bgColor = isSelected
@@ -40,11 +39,11 @@ function createCustomMarkerIcon(category, isSelected) {
   return L.divIcon({
     className: 'custom-map-pin',
     html: `
-      <div className="relative flex items-center justify-center">
-        <div className="w-8 h-8 rounded-full ${bgColor} ${borderColor} border-2 flex items-center justify-center text-xs transition-all duration-300">
+      <div class="relative flex items-center justify-center">
+        <div class="w-8 h-8 rounded-full ${bgColor} ${borderColor} border-2 flex items-center justify-center text-xs transition-all duration-300">
           <span>${emoji}</span>
         </div>
-        <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-2 h-2 ${isSelected ? 'bg-terracotta dark:bg-terracotta-glow' : 'bg-matcha dark:bg-matcha-dark'} rotate-45" />
+        <div class="absolute -bottom-1 left-1/2 -translate-x-1/2 w-2 h-2 ${isSelected ? 'bg-terracotta dark:bg-terracotta-glow' : 'bg-matcha dark:bg-matcha-dark'} rotate-45"></div>
       </div>
     `,
     iconSize: [32, 32],
@@ -153,15 +152,11 @@ export function SFMapSection() {
             className="w-full h-full"
             style={{ background: isDark ? '#1c1714' : '#f7f3ec' }}
           >
-            {/* CartoDB Map Tiles (Voyager for Light, Dark Matter for Dark) */}
             <TileLayer
-              key={isDark ? 'dark-tiles' : 'light-tiles'}
-              attribution='&copy; <a href="https://carto.com/">CARTO</a>'
-              url={
-                isDark
-                  ? 'https://{s}.basemaps.cartocdn.com/rastertiles/dark_all/{z}/{x}/{y}{r}.png'
-                  : 'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png'
-              }
+              url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
+              attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+              maxZoom={19}
+              className="dark:[filter:invert(1)_hue-rotate(180deg)_brightness(0.85)]"
             />
 
             <MapFlyToController spot={selectedSpot} />
