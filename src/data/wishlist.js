@@ -150,4 +150,21 @@ export const WISHLIST_ITEMS = [
     },
     "isTopPriority": false
   },
+  {
+    "id": "dakine-bergen-fleece-hood",
+    "name": "Bergen Fleece Hood",
+    "brand": "Dakine",
+    "price": 50,
+    "priceDisplay": "$50",
+    "note": "Selected evo variant · see product link",
+    "description": "Double-lined chenille fleece hood with an adjustable face opening for cold days on the mountain.",
+    "imageUrl": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Ctext x='160' y='150' text-anchor='middle' font-size='20' fill='%23777777'%3EDakine%3C/text%3E%3Ctext x='160' y='180' text-anchor='middle' font-size='14' fill='%23777777'%3EProduct photo pending%3C/text%3E%3C/svg%3E",
+    "purchaseUrl": "https://www.evo.com/products/237115-dakine-bergen-fleece-hood?variant=46139044724886",
+    "badge": {
+      "label": "Snowboarding",
+      "emoji": "🏂",
+      "variant": "matcha"
+    },
+    "isTopPriority": false
+  },
 ];
