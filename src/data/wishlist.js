@@ -173,7 +173,7 @@ export const WISHLIST_ITEMS = [
     "brand": "Giro",
     "price": 124.95,
     "priceDisplay": "$124.95",
-    "note": "Matte Black · Size to confirm",
+    "note": "Matte Black · Size Medium",
     "description": "Hard-shell snow helmet with Mips protection and Auto Loc 2 fit system.",
     "imageUrl": "https://www.rei.com/media/cb3c6580-79f3-4330-90bc-296eb8cce89f.jpg?size=784x588",
     "purchaseUrl": "https://www.rei.com/product/253082/giro-ledge-mips-snow-helmet?sku=2530820002",
