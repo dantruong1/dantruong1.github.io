@@ -39,7 +39,7 @@ export function Navbar({ activeTab, setActiveTab, isPlaying, toggleLofi, isDarkM
       transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
       className="sticky top-3 sm:top-4 z-50 mb-6 sm:mb-10 w-full"
     >
-      <div className="bg-card/90 dark:bg-night-card/90 backdrop-blur-md border border-espresso/8 dark:border-night-border rounded-cozy-lg shadow-cozy dark:shadow-dark-cozy px-3 sm:px-4 md:px-5 py-2 sm:py-2.5 flex items-center justify-between gap-2 sm:gap-3 md:gap-4 w-full">
+      <div className="bg-card/90 dark:bg-night-card/90 backdrop-blur-md border border-espresso/8 dark:border-night-border rounded-cozy-lg shadow-cozy dark:shadow-dark-cozy px-3 sm:px-4 md:px-5 py-2 sm:py-2.5 flex items-center justify-between gap-2 w-full">
         {/* Brand */}
         <button
           onClick={() => handleSelectNav('home')}
@@ -60,17 +60,17 @@ export function Navbar({ activeTab, setActiveTab, isPlaying, toggleLofi, isDarkM
         </button>
 
         {/* Desktop Navigation pills (hidden on mobile/tablet, visible on lg+) */}
-        <nav aria-label="Main navigation" className="hidden xl:flex items-center gap-1 overflow-x-auto no-scrollbar py-0.5 justify-center flex-1 max-w-full">
+        <nav aria-label="Main navigation" className="hidden xl:flex items-center gap-0.5 py-1 px-1 justify-center flex-1 min-w-0">
           {NAV_ITEMS.map((item, idx) => {
             const Icon = item.icon;
             const isActive = (activeTab === item.id || (item.id === 'creations' && ['projects', 'writings'].includes(activeTab)));
             return (
               <React.Fragment key={item.id}>
-                {idx > 0 && <span className="nav-dot mx-0.5 hidden xl:block" />}
+                {idx > 0 && <span className="nav-dot hidden xl:block shrink-0" />}
                 <button
                   aria-current={isActive ? 'page' : undefined}
                   onClick={() => handleSelectNav(item.id)}
-                  className={`relative px-2.5 md:px-3 py-1.5 rounded-full text-[12px] md:text-[12.5px] font-medium transition-all duration-200 flex items-center gap-1.5 whitespace-nowrap shrink-0 ${
+                  className={`relative isolate px-2 py-1.5 rounded-full text-[12px] font-medium transition-all duration-200 flex items-center gap-1 whitespace-nowrap shrink-0 ${
                     isActive
                       ? 'text-white'
                       : 'text-espresso-muted dark:text-night-muted hover:text-espresso dark:hover:text-night-text hover:bg-parchment-dark/60 dark:hover:bg-night-card-alt/80'
