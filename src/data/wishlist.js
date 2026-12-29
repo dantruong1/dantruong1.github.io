@@ -133,4 +133,21 @@ export const WISHLIST_ITEMS = [
     },
     "isTopPriority": false
   },
+  {
+    "id": "oakley-flight-deck-l-argon",
+    "name": "Flight Deck L Snow Goggles",
+    "brand": "Oakley",
+    "price": 239,
+    "priceDisplay": "$239",
+    "note": "Matte Black · Prizm Snow Argon Iridium · Large",
+    "description": "Rimless snow goggles with a wide field of view and Ridgelock interchangeable lens system.",
+    "imageUrl": "https://assets2.oakley.com/prod-onecp-record-files/pieyewear/090f74b1-bd0e-43c4-96e0-b3620009c031/0OO7050__7050D1_000A.png?impolicy=OO_ratio&width=768",
+    "purchaseUrl": "https://www.oakley.com/en-us/product/W0OO7050S?variant=888392596956",
+    "badge": {
+      "label": "Snowboarding",
+      "emoji": "🏂",
+      "variant": "matcha"
+    },
+    "isTopPriority": false
+  },
 ];
