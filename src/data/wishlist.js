@@ -122,10 +122,10 @@ export const WISHLIST_ITEMS = [
     "brand": "Vuori",
     "price": 68,
     "priceDisplay": "$68",
-    "note": "Men's Medium · Color flexible",
+    "note": "Men's Medium · Ink or Black",
     "description": "Soft Pima cotton blend with four-way stretch and a modern athletic fit.",
-    "imageUrl": "",
-    "purchaseUrl": "https://vuoriclothing.com/products/tuvalu-tee-white",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0022/4008/6074/files/V101INK_SP24_M_ECOMM_TOPS_FLAT_LAY_1.jpg?crop=center&height=1000&v=1727909612&width=800",
+    "purchaseUrl": "https://vuoriclothing.com/products/tuvalu-tee-ink",
     "badge": {
       "label": "Size M",
       "emoji": "👕",
