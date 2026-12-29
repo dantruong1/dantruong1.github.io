@@ -79,7 +79,7 @@ export function Footer({ onScrollTop, isDarkMode, toggleDarkMode }) {
         </div>
 
         <span className="text-[11px] font-mono text-espresso-muted/60 dark:text-night-muted/60">
-          last updated: 08/14/2026 · UC Berkeley '24
+          last updated: {__BUILD_DATE__} · UC Berkeley '24
         </span>
       </div>
     </footer>

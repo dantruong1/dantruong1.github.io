@@ -42,8 +42,10 @@ export default function ForestHeader(){
    if(!drawing||!visible||!available)return;
    let frame,last=performance.now();
    function draw(){
+     const canvas=surface.current;
+     if(!canvas)return;
      drawing.draw(elapsed.current);
-     surface.current.style.opacity='1';
+     canvas.style.opacity='1';
    }
    function tick(now){
     if(now-last>=1000/25){

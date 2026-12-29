@@ -2,12 +2,11 @@ export const SITE_CONTENT = {
   hero: {
     greeting: "Hey there, I'm",
     name: "Dan Truong",
-    role: "Technical Product Manager 2, Xbox @ Microsoft",
-    subrole: "UC Berkeley '24 · Econ Major, Data Science & Public Policy Minors · Bay Area Native",
-    location: "San Francisco, CA",
+    role: "Technical Product Manager II, Xbox @ Microsoft",
+    subrole: "UC Berkeley ’24 · Economics major, Data Science and Public Policy minors · Bay Area native",
+    location: "Seattle area, WA",
     photo: "images/sf-header.jpg",
-    bio: "I'm endlessly fascinated by people: why we make the decisions we do, how incentives shape behavior, and how thoughtful technology can make everyday life a little better. At Microsoft, I work as a Technical Product Manager on the Xbox team, where I get to build AI-powered tools alongside incredibly smart people and solve problems that help others do their best work.",
-    bioExtended: "On Xbox at Microsoft, I translate user needs and product strategy into intuitive consumer experiences.",
+    bio: "At Xbox, I build AI-powered tools that help game studios automate testing, identify quality issues earlier, and deliver better experiences for players.",
     quote: "The cold water does not get warmer if you jump late.",
     quoteAttr: "one of many favorites"
   },
@@ -97,20 +96,19 @@ export const SITE_CONTENT = {
   ],
   about: {
     title: "About Me",
-    subtitle: "Born and raised in San Jose, CA. Building helpful products for people at Microsoft.",
+    subtitle: "I’m curious about people, the choices we make, and the tools we use every day.",
     paragraphs: [
-      "Hi, I’m Dan. I grew up in San Jose, California and studied Economics, Data Science, and Public Policy at UC Berkeley. Today, I’m a Technical Product Manager at Microsoft on the Xbox team, where I work on AI/ML-powered automation that’s changing how games are tested and built. Before that, I worked on Microsoft Learn, and earlier in my career interned at Zillow and Wish.",
-      "I'm endlessly curious about people: why we make the decisions we do, how incentives shape behavior, and how good products fit naturally into everyday life.",
-      "Outside of work, I mentor refugees, a cause that's personal to me because my father came to the United States as a refugee after the Vietnam War. I also love tennis, the Warriors, cooking Vietnamese food, exploring national parks, and spending time with family and friends.",
-      "I drink green tea almost every day. You'll usually find me somewhere between a warm cup of tea, a good essay, and lofi beats."
+      "Hi, I’m Dan. I grew up in San Jose, studied economics at UC Berkeley, and now live in the Seattle area. I’ve always been curious about why people make the choices they do and how a small change in the way something works can change what people do next.",
+      "At Xbox, I work with engineers to build AI tools that help game teams test their games and catch issues earlier. Before Xbox, I worked on Microsoft Learn and interned at Zillow and Wish.",
+      "Outside of work, I mentor refugees. My dad came to the U.S. as a refugee after the Vietnam War, so that work means a lot to me. I’m also happiest playing tennis, cooking Vietnamese food for friends, or cheering on the Warriors with family."
     ],
     philosophyCore: "I love chasing meaningful problems with great people and figuring out how to build helpful, useful tools.",
     spotifyUrl: "https://open.spotify.com/user/dantruong12",
     highlights: [
-      { label: "Role", value: "Technical PM, Xbox @ Microsoft" },
+      { label: "Role", value: "Technical Product Manager II, Xbox @ Microsoft" },
       { label: "Previously", value: "Microsoft Learn · Zillow · Wish" },
-      { label: "Education", value: "UC Berkeley '24 (Econ, Data Science & Public Policy)" },
-      { label: "Roots & Location", value: "San Jose (Born & Raised) · San Francisco, CA" },
+      { label: "Education", value: "UC Berkeley ’24 · Economics major, Data Science and Public Policy minors" },
+      { label: "Roots & Location", value: "Raised in San Jose · Now based in the Seattle area" },
       { label: "Interests", value: "Warriors, Tennis, Vietnamese Cooking, National Parks" }
     ]
   },

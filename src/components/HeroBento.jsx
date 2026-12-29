@@ -163,7 +163,7 @@ export function HeroBento({
                 , where good ideas become useful products, and where the right team makes all the difference.
               </p>
               <p>
-                At Microsoft, I'm a Technical Product Manager on the Xbox team, building AI-powered tools with a talented group of engineers and PMs tackling some of the most exciting problems in gaming.
+                {content.hero.bio}
               </p>
             </div>
           </div>
