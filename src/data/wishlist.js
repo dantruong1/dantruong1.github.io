@@ -116,4 +116,21 @@ export const WISHLIST_ITEMS = [
     badge: { label: '75ml Bottle', emoji: '🌸', variant: 'terracotta' },
     isTopPriority: false,
   },
+  {
+    "id": "vuori-tuvalu-tee",
+    "name": "Men's Tuvalu Tee",
+    "brand": "Vuori",
+    "price": 68,
+    "priceDisplay": "$68",
+    "note": "Men's Medium · Color flexible",
+    "description": "Soft Pima cotton blend with four-way stretch and a modern athletic fit.",
+    "imageUrl": "",
+    "purchaseUrl": "https://vuoriclothing.com/products/tuvalu-tee-white",
+    "badge": {
+      "label": "Size M",
+      "emoji": "👕",
+      "variant": "matcha"
+    },
+    "isTopPriority": false
+  },
 ];
