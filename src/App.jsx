@@ -1,3 +1,4 @@
+import ForestHeader from './components/ForestHeader';
 import React, { useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence, MotionConfig, useReducedMotion } from 'framer-motion';
 import { SITE_CONTENT } from './data/content';
@@ -130,6 +131,7 @@ export default function App() {
       default:
         return (
           <>
+            <ForestHeader />
             <HeroBento
               content={SITE_CONTENT}
               isPlaying={isPlaying}
