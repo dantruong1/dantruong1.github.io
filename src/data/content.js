@@ -6,7 +6,8 @@ export const SITE_CONTENT = {
     subrole: "UC Berkeley ’24 · Economics major, Data Science and Public Policy minors · Bay Area native",
     location: "Seattle area, WA",
     photo: "images/sf-header.jpg",
-    bio: "At Xbox, I build AI-powered tools that help game studios automate testing, identify quality issues earlier, and deliver better experiences for players.",
+    workplace: "Microsoft Xbox",
+    bio: "I help build AI-powered agents that test video games. I support product development across computer vision, intelligent automation, and AI agents, helping game studios catch issues earlier and deliver better experiences for players.",
     quote: "The cold water does not get warmer if you jump late.",
     quoteAttr: "one of many favorites"
   },

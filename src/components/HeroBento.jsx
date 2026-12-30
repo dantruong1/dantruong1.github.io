@@ -108,10 +108,10 @@ export function HeroBento({ content, onNavigate }) {
                 <strong className="text-espresso dark:text-night-text font-semibold underline decoration-terracotta/40 decoration-2 underline-offset-2">
                   business and technology
                 </strong>
-                , where good ideas become useful products, and where the right team makes all the difference.
+                . I love working with curious, thoughtful people to solve complex problems and build products that make a meaningful difference.
               </p>
               <p>
-                {content.hero.bio}
+                At <strong className="text-espresso dark:text-night-text font-semibold">{content.hero.workplace}</strong>, {content.hero.bio}
               </p>
             </div>
           </div>
