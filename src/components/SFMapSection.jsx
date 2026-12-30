@@ -9,8 +9,18 @@ import { Card, CardTitle } from './ui/card';
 import { Badge } from './ui/badge';
 
 // Helper component to programmatically animate/fly map to selected spot
-function MapFlyToController({ spot }) {
+function MapFlyToController({ spot, allowDrag }) {
   const map = useMap();
+  useEffect(() => {
+    const phone = window.matchMedia('(max-width: 639px)');
+    const sync = () => {
+      if (phone.matches && !allowDrag) map.dragging.disable();
+      else if (!map.dragging.enabled()) map.dragging.enable();
+    };
+    sync();
+    phone.addEventListener('change', sync);
+    return () => phone.removeEventListener('change', sync);
+  }, [map, allowDrag]);
   const previousSpot = useRef(spot);
   useEffect(() => {
     if (previousSpot.current === spot) return;
@@ -56,6 +66,7 @@ function createCustomMarkerIcon(category, isSelected) {
 }
 
 export function SFMapSection() {
+  const [allowDrag, setAllowDrag] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedSpot, setSelectedSpot] = useState(SF_SPOTS[0]);
@@ -91,7 +102,7 @@ export function SFMapSection() {
       initial={{ opacity: 0, y: 15 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4 }}
-      className="max-w-6xl mx-auto mb-14"
+      className="sf-guide max-w-6xl mx-auto mb-14"
     >
       {/* Standardized Header */}
       <div className="mb-7">
@@ -167,7 +178,7 @@ export function SFMapSection() {
               className="dark:[filter:invert(1)_hue-rotate(180deg)_brightness(0.85)]"
             />
 
-            <MapFlyToController spot={selectedSpot} />
+            <MapFlyToController spot={selectedSpot} allowDrag={allowDrag} />
 
             {/* Render Markers */}
             {filteredSpots.map((spot) => {
@@ -202,6 +213,10 @@ export function SFMapSection() {
               );
             })}
           </MapContainer>
+          <button type="button" className="sm:hidden absolute right-2 top-2 z-[500] rounded-full px-4 min-h-[44px] shadow-md bg-card dark:bg-night-card text-sm font-medium"
+            aria-pressed={allowDrag} onClick={() => setAllowDrag(value => !value)}>
+            {allowDrag ? 'Done moving' : 'Move map'}
+          </button>
         </div>
 
         {/* Selected Spot Details & List Drawer */}

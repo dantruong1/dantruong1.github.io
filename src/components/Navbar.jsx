@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Sparkles, Music, BookOpen, Quote, Lightbulb, User, Coffee, Moon, Sun, Package, Layers, Menu, X, Heart } from 'lucide-react';
+import { Sparkles, Music, BookOpen, Quote, Lightbulb, User, Coffee, Moon, Sun, Package, Layers, Menu, X, Heart, MapPin, Pause, House } from 'lucide-react';
 import { Button } from './ui/button';
 
 const NAV_ITEMS = [
@@ -11,6 +11,13 @@ const NAV_ITEMS = [
   { id: 'recommendations', label: 'Recommendations', icon: Lightbulb },
   { id: 'creations', label: "Things I've Created", icon: Layers },
   { id: 'quotes', label: 'Quotes', icon: Quote },
+];
+
+const PHONE_LINKS = [
+  ['home', 'Home', House],
+  ['about', 'About', User],
+  ['wishlist', 'Wishlist', Heart],
+  ['recommendations', 'SF Guide', MapPin],
 ];
 
 export function Navbar({ activeTab, setActiveTab, isPlaying, toggleLofi, isDarkMode, toggleDarkMode }) {
@@ -33,6 +40,7 @@ export function Navbar({ activeTab, setActiveTab, isPlaying, toggleLofi, isDarkM
   };
 
   return (
+    <>
     <motion.header
       initial={{ y: -24, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
@@ -234,6 +242,23 @@ export function Navbar({ activeTab, setActiveTab, isPlaying, toggleLofi, isDarkM
         )}
       </AnimatePresence>
     </motion.header>
+    <nav aria-label="Quick navigation" className="phone-nav hidden bg-card dark:bg-night-card border-espresso/10 dark:border-night-border">
+      {PHONE_LINKS.map(([id, label, Icon]) => (
+        <button key={id} aria-current={activeTab === id ? 'page' : undefined}
+          onClick={() => {
+            if (activeTab === id) window.scrollTo({ top: 0, behavior: 'instant' });
+            handleSelectNav(id);
+          }}>
+          <Icon size={19} aria-hidden="true" />
+          {label}
+        </button>
+      ))}
+      <button onClick={toggleLofi} aria-label="Background music" aria-pressed={isPlaying}>
+        {isPlaying ? <Pause size={19} /> : <Music size={19} />}
+        {isPlaying ? 'Pause' : 'Music'}
+      </button>
+    </nav>
+    </>
   );
 }
 

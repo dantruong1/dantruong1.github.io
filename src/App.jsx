@@ -113,7 +113,8 @@ export default function App() {
 
   // Scroll to top on tab change
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: reducedMotion ? 'instant' : 'smooth' });
+    const phone = window.matchMedia('(max-width: 639px)').matches;
+    window.scrollTo({ top: 0, behavior: reducedMotion || phone ? 'instant' : 'smooth' });
   }, [activeTab]);
 
   const renderContent = () => {

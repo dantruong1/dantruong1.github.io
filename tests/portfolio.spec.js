@@ -168,3 +168,25 @@ test('wheel zoom changes the SF map scale in both directions without scrolling t
   await expect.poll(scale).toBeLessThan(initial * 1.05);
   expect(await page.evaluate(() => window.scrollY)).toBe(scrollY);
 });
+
+test('phone shortcuts preserve audio and let swipes pass over the map', async ({ browser, baseURL }) => {
+  const page = await browser.newPage({ baseURL, viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+  await page.goto('/');
+  const quick = page.getByRole('navigation', { name: 'Quick navigation' });
+  await quick.getByLabel('Background music').tap();
+  await quick.getByText('SF Guide').tap();
+  const map = page.locator('.leaflet-container');
+  await expect(map).toBeVisible();
+  await expect(map).not.toHaveClass(/leaflet-touch-drag/);
+  await page.getByText('Move map', { exact: true }).tap();
+  await expect(map).toHaveClass(/leaflet-touch-drag/);
+  await page.getByText('Done moving').tap();
+  await expect(map).not.toHaveClass(/leaflet-touch-drag/);
+  await expect(page.locator('audio')).toHaveJSProperty('paused', false);
+  await quick.getByLabel('Background music').tap();
+  await expect(page.locator('audio')).toHaveJSProperty('paused', true);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await expect(quick).toBeHidden();
+  await expect(map).toHaveClass(/leaflet-touch-drag/);
+  await page.close();
+});
