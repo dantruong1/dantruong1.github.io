@@ -39,7 +39,7 @@ export function Navbar({ activeTab, setActiveTab, isPlaying, toggleLofi, isDarkM
       transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
       className="sticky top-3 sm:top-4 z-50 mb-6 sm:mb-10 w-full"
     >
-      <div className="bg-card/90 dark:bg-night-card/90 backdrop-blur-md border border-espresso/8 dark:border-night-border rounded-cozy-lg shadow-cozy dark:shadow-dark-cozy px-3 sm:px-4 md:px-5 py-2 sm:py-2.5 flex items-center justify-between gap-2 w-full">
+      <div className="bg-card dark:bg-night-card border border-espresso/8 dark:border-night-border rounded-cozy-lg shadow-cozy dark:shadow-dark-cozy px-3 sm:px-4 md:px-5 py-2 sm:py-2.5 flex items-center justify-between gap-2 w-full">
         {/* Brand */}
         <button
           onClick={() => handleSelectNav('home')}

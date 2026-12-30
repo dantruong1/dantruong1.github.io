@@ -50,7 +50,6 @@ export default function App() {
   const [isPlaying, setIsPlaying] = useState(false);
   const audioRef = useRef(null);
   const progressBar = useRef(null);
-  const grain = useRef(null);
 
   const [isDarkMode, setIsDarkMode] = useState(() => {
     const saved = localStorage.getItem('theme');
@@ -84,28 +83,6 @@ export default function App() {
   }, []);
 
   const stopLofi = useCallback(() => audioRef.current?.pause(), []);
-
-  // The full-screen blend reads every pixel behind it as the page moves.
-  // Skip that pass during scrolling without rerendering the page.
-  useEffect(() => {
-    const texture = grain.current;
-    let timer;
-    const restore = () => {
-      texture.hidden = false;
-      timer = undefined;
-    };
-    const onScroll = () => {
-      if (timer === undefined) texture.hidden = true;
-      clearTimeout(timer);
-      timer = setTimeout(restore, 140);
-    };
-    document.addEventListener('scroll', onScroll, { passive: true });
-    return () => {
-      clearTimeout(timer);
-      document.removeEventListener('scroll', onScroll);
-      restore();
-    };
-  }, []);
 
   // Older browsers lack scroll timelines. Update only the bar, outside React.
   useEffect(() => {
@@ -170,7 +147,7 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-    <div className="relative min-h-screen bg-parchment dark:bg-night-bg text-espresso dark:text-night-text font-sans transition-colors duration-500">
+    <div className="paper-surface relative min-h-screen bg-parchment dark:bg-night-bg text-espresso dark:text-night-text font-sans transition-colors duration-500">
       <a className="skip-link" href="#main-content" onClick={(event) => { event.preventDefault(); document.getElementById("main-content")?.focus(); }}>Skip to content</a>
       {/* Keep the same audio element mounted while the active page changes. */}
       <audio
@@ -182,9 +159,6 @@ export default function App() {
         onPause={() => setIsPlaying(false)}
         onError={() => setIsPlaying(false)}
       />
-
-      {/* Analog Grain */}
-      <div ref={grain} className="analog-grain" aria-hidden="true" />
 
       {/* Scroll Progress Bar */}
       <div

@@ -9,16 +9,21 @@ export default function ForestHeader({isPlaying,toggleLofi}){
  const [visible,setVisible]=useState(true);
  const [wide,setWide]=useState(false);
  const [available,setAvailable]=useState(true);
+ const resumeAfter=useRef(0);
  const elapsed=useRef(0),renderer=useRef(null);
  useEffect(()=>{
    const observer=new IntersectionObserver(([entry])=>setVisible(entry.isIntersecting));
    observer.observe(root.current);
+   // Hold the last full-resolution frame through touchpad inertia and reversals.
+   const scrolling=()=>{resumeAfter.current=performance.now()+160;};
+   window.addEventListener('scroll',scrolling,{passive:true});
    const change=()=>setWide(document.fullscreenElement===root.current);
    const escape=e=>{if(e.key==='Escape')setWide(false);};
    document.addEventListener('fullscreenchange',change);
    document.addEventListener('keydown',escape);
    return ()=>{
     observer.disconnect();
+    window.removeEventListener('scroll',scrolling);
     document.removeEventListener('fullscreenchange',change);
     document.removeEventListener('keydown',escape);
    };
@@ -28,6 +33,7 @@ export default function ForestHeader({isPlaying,toggleLofi}){
    const canvas=surface.current;
    const drawing=paint(canvas,image.current);
    renderer.current=drawing;
+   canvas.style.opacity='0';
    setAvailable(Boolean(drawing));
    const lost=()=>{canvas.style.opacity='0';setAvailable(false);};
    canvas.addEventListener('webglcontextlost',lost);
@@ -41,16 +47,24 @@ export default function ForestHeader({isPlaying,toggleLofi}){
      const canvas=surface.current;
      if(!canvas)return;
      drawing.draw(elapsed.current);
-     canvas.style.opacity='1';
+     if(canvas.style.opacity!=='1')canvas.style.opacity='1';
    }
    function tick(now){
-    if(now-last>=1000/25){
+    if(now<resumeAfter.current){
+     last=now;
+    }else if(now-last>=1000/25){
      elapsed.current+=Math.min(100,now-last)/1000;last=now;draw();
     }
     frame=requestAnimationFrame(tick);
    }
-   const resize=new ResizeObserver(draw);resize.observe(surface.current);
-   draw();
+   // Re-entering the viewport should reuse the canvas unless its size changed.
+   const canvas=surface.current;
+   const resize=new ResizeObserver(()=>{
+     const w=canvas.clientWidth,h=canvas.clientHeight;
+     const density=Math.min(devicePixelRatio,3840/w,2160/h);
+     if(canvas.style.opacity!=='1'||canvas.width!==Math.round(w*density)||canvas.height!==Math.round(h*density))draw();
+   });
+   resize.observe(canvas);
    if(playing)frame=requestAnimationFrame(tick);
    return ()=>{cancelAnimationFrame(frame);resize.disconnect();};
  },[src,playing,visible,available,wide]);
