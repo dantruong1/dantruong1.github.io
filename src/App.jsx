@@ -50,6 +50,7 @@ export default function App() {
   const [isPlaying, setIsPlaying] = useState(false);
   const audioRef = useRef(null);
   const progressBar = useRef(null);
+  const grain = useRef(null);
 
   const [isDarkMode, setIsDarkMode] = useState(() => {
     const saved = localStorage.getItem('theme');
@@ -83,6 +84,28 @@ export default function App() {
   }, []);
 
   const stopLofi = useCallback(() => audioRef.current?.pause(), []);
+
+  // The full-screen blend reads every pixel behind it as the page moves.
+  // Skip that pass during scrolling without rerendering the page.
+  useEffect(() => {
+    const texture = grain.current;
+    let timer;
+    const restore = () => {
+      texture.hidden = false;
+      timer = undefined;
+    };
+    const onScroll = () => {
+      if (timer === undefined) texture.hidden = true;
+      clearTimeout(timer);
+      timer = setTimeout(restore, 140);
+    };
+    document.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      clearTimeout(timer);
+      document.removeEventListener('scroll', onScroll);
+      restore();
+    };
+  }, []);
 
   // Older browsers lack scroll timelines. Update only the bar, outside React.
   useEffect(() => {
@@ -161,7 +184,7 @@ export default function App() {
       />
 
       {/* Analog Grain */}
-      <div className="analog-grain" aria-hidden="true" />
+      <div ref={grain} className="analog-grain" aria-hidden="true" />
 
       {/* Scroll Progress Bar */}
       <div
