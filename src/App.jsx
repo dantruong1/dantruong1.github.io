@@ -1,3 +1,4 @@
+import { tracks } from './components/LofiMenu';
 import ForestHeader from './components/ForestHeader';
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { motion, AnimatePresence, MotionConfig, useReducedMotion } from 'framer-motion';
@@ -48,6 +49,9 @@ export default function App() {
   }, []);
 
   const [isPlaying, setIsPlaying] = useState(false);
+  const [index, setIndex] = useState(0);
+  const [mode, setMode] = useState('order');
+  const [error, setError] = useState(false);
   const audioRef = useRef(null);
   const progressBar = useRef(null);
 
@@ -73,14 +77,37 @@ export default function App() {
     setIsDarkMode((prev) => !prev);
   }, []);
 
-  const toggleLofi = useCallback(() => {
-    const track = audioRef.current;
-    if (track.paused) {
-      track.play().catch(() => setIsPlaying(false));
-    } else {
-      track.pause();
-    }
+  const play = useCallback(() => {
+    setError(false);
+    audioRef.current.play().catch(err => {
+      if (err.name !== 'AbortError') {
+        setIsPlaying(false);
+        setError(true);
+      }
+    });
   }, []);
+
+  const toggleLofi = useCallback(() => {
+    if (audioRef.current.paused) play();
+    else audioRef.current.pause();
+  }, [play]);
+
+  function select(i) {
+    const audio = audioRef.current;
+    if (i !== index) {
+      // Switch within the tap handler so mobile browsers retain user activation.
+      audio.src = `audio/${tracks[i].file}.mp3`;
+      setIndex(i);
+    } else if (!audio.paused) {
+      audio.currentTime = 0;
+    }
+    play();
+  }
+
+  function next() {
+    const step = mode === 'shuffle' ? 1 + Math.floor(Math.random() * (tracks.length - 1)) : 1;
+    select((index + step) % tracks.length);
+  }
 
   const stopLofi = useCallback(() => audioRef.current?.pause(), []);
 
@@ -154,11 +181,12 @@ export default function App() {
       <audio
         ref={audioRef}
         src="audio/forest-lofi.mp3"
-        loop
+        loop={mode === 'repeat'}
+        onEnded={next}
         preload="none"
         onPlay={() => setIsPlaying(true)}
         onPause={() => setIsPlaying(false)}
-        onError={() => setIsPlaying(false)}
+        onError={() => { setIsPlaying(false); setError(true); }}
       />
 
       {/* Scroll Progress Bar */}
@@ -171,6 +199,7 @@ export default function App() {
       {/* Main Container — generous max width for all tabs without scroll */}
       <div className="max-w-[1360px] mx-auto px-4 sm:px-6 md:px-8 py-4 sm:py-6 md:py-8">
         <Navbar
+          playlist={{ index, select, next, mode, setMode, error }}
           activeTab={activeTab}
           setActiveTab={handleTabChange}
           isPlaying={isPlaying}

@@ -1,3 +1,4 @@
+import LofiMenu from './LofiMenu';
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Sparkles, Music, BookOpen, Quote, Lightbulb, User, Coffee, Moon, Sun, Package, Layers, Menu, X, Heart, MapPin, Pause, House } from 'lucide-react';
@@ -20,7 +21,7 @@ const PHONE_LINKS = [
   ['recommendations', 'SF Guide', MapPin],
 ];
 
-export function Navbar({ activeTab, setActiveTab, isPlaying, toggleLofi, isDarkMode, toggleDarkMode }) {
+export function Navbar({ playlist, activeTab, setActiveTab, isPlaying, toggleLofi, isDarkMode, toggleDarkMode }) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   const menuButton = useRef(null);
@@ -147,6 +148,8 @@ export function Navbar({ activeTab, setActiveTab, isPlaying, toggleLofi, isDarkM
               </span>
             )}
           </Button>
+
+          <LofiMenu onOpen={() => setIsMobileMenuOpen(false)} {...playlist} playing={isPlaying} toggle={toggleLofi} />
 
           {/* Mobile Hamburger Menu Toggle Button */}
           <button

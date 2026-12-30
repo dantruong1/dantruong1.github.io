@@ -652,3 +652,14 @@ footer:hover .footer-leaf, footer:focus-within .footer-leaf { transform: transla
   header [aria-label="Toggle theme mode"] { justify-content: center; }
   .hero-bio > div:last-child { flex-direction: column; }
 }
+
+@media (max-width: 409px) {
+  header [aria-label="Toggle theme mode"] span { display: none; }
+  header [aria-label="Toggle theme mode"] { justify-content: center; }
+}
+@media (max-width: 359px) {
+  header > div:first-child > button:first-child > span { display: none; }
+}
+@media (min-width: 1280px) and (max-width: 1359px) {
+  header nav[aria-label="Main navigation"] button { padding-inline: 5px; }
+}

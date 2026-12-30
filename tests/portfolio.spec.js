@@ -132,7 +132,7 @@ test('the forest loop continues across tabs and the navbar controls the same tra
   const track = page.locator('audio[src="audio/forest-lofi.mp3"]');
   const time = () => track.evaluate(a => a.currentTime);
   await expect(track).toHaveJSProperty('paused', true);
-  await expect(track).toHaveJSProperty('loop', true);
+  await expect(track).toHaveJSProperty('loop', false);
   await page.getByRole('button', { name: 'Play forest lo-fi' }).click();
   await expect(page.getByRole('button', { name: 'Pause forest lo-fi' })).toBeVisible();
   await expect(page.locator('.eq-bar')).toHaveCount(3);
@@ -189,4 +189,24 @@ test('phone shortcuts preserve audio and let swipes pass over the map', async ({
   await expect(quick).toBeHidden();
   await expect(map).toHaveClass(/leaflet-touch-drag/);
   await page.close();
+});
+
+test('playlist advances, shuffles and repeats the selected song', async ({ page }) => {
+  await page.goto('/');
+  const trigger = page.getByRole('button', { name: 'Lo-fi playlist' });
+  const audio = page.locator('audio');
+  await trigger.click();
+  await page.getByText('Rain on Cedar', { exact: true }).click();
+  await expect(audio).toHaveAttribute('src', /rain-on-cedar/);
+  await expect.poll(() => audio.evaluate(a => a.currentTime)).toBeGreaterThan(0);
+  await audio.evaluate(a => { a.currentTime = a.duration - 0.15; });
+  await expect(audio).toHaveAttribute('src', /golden-hour/);
+  await page.getByRole('button', { name: 'Shuffle' }).click();
+  await page.getByRole('button', { name: 'Next track' }).click();
+  await expect(audio).not.toHaveAttribute('src', /golden-hour/);
+  await page.getByRole('button', { name: 'Repeat track' }).click();
+  await expect(audio).toHaveJSProperty('loop', true);
+  await expect(page.getByRole('button', { name: 'Shuffle' })).toHaveAttribute('aria-pressed', 'false');
+  await page.keyboard.press('Escape');
+  await expect(trigger).toBeFocused();
 });
