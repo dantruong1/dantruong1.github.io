@@ -49,7 +49,7 @@ export default function App() {
 
   const [isPlaying, setIsPlaying] = useState(false);
   const audioRef = useRef(null);
-  const [scrollProgress, setScrollProgress] = useState(0);
+  const progressBar = useRef(null);
 
   const [isDarkMode, setIsDarkMode] = useState(() => {
     const saved = localStorage.getItem('theme');
@@ -84,16 +84,31 @@ export default function App() {
 
   const stopLofi = useCallback(() => audioRef.current?.pause(), []);
 
-  // Scroll progress bar
+  // Older browsers lack scroll timelines. Update only the bar, outside React.
   useEffect(() => {
-    const handleScroll = () => {
-      const scrollTop = window.scrollY;
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const progress = docHeight > 0 ? scrollTop / docHeight : 0;
-      setScrollProgress(progress);
+    if (window.CSS?.supports('animation-timeline: scroll(root block)')) return;
+    const bar = progressBar.current;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const range = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = range > 0 ? Math.min(1, Math.max(0, window.scrollY / range)) : 0;
+      bar.style.transform = `scaleX(${progress})`;
     };
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    const observer = new ResizeObserver(schedule);
+    observer.observe(document.body);
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    schedule();
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+      cancelAnimationFrame(frame);
+    };
   }, []);
 
   // Scroll to top on tab change
@@ -151,7 +166,7 @@ export default function App() {
       {/* Scroll Progress Bar */}
       <div
         className="scroll-progress"
-        style={{ transform: `scaleX(${scrollProgress})` }}
+        ref={progressBar}
         aria-hidden="true"
       />
 

@@ -211,7 +211,20 @@
   transform-origin: left;
   transform: scaleX(0);
   width: 100%;
-  transition: transform 0.1s linear;
+}
+
+@keyframes page-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@supports (animation-timeline: scroll(root block)) {
+  .scroll-progress {
+    animation: page-progress linear both;
+    animation-timeline: scroll(root block);
+    /* Keep this position indicator tied to scroll even under reduced motion. */
+    animation-duration: auto !important;
+  }
 }
 
 /* ============================================================
