@@ -130,12 +130,12 @@ export function Navbar({ activeTab, setActiveTab, isPlaying, toggleLofi, isDarkM
                   <span className="eq-bar animate-eq-bar-2 bg-white" style={{ height: '10px' }} />
                   <span className="eq-bar animate-eq-bar-3 bg-white" style={{ height: '4px' }} />
                 </span>
-                Lofi On
+                Pause Lofi
               </span>
             ) : (
               <span className="flex items-center gap-1">
                 <Music className="w-3.5 h-3.5" />
-                Lofi Beats
+                Play Lofi
               </span>
             )}
           </Button>
@@ -223,7 +223,7 @@ export function Navbar({ activeTab, setActiveTab, isPlaying, toggleLofi, isDarkM
                       <span className="eq-bar animate-eq-bar-2 bg-white" style={{ height: '8px' }} />
                       <span className="eq-bar animate-eq-bar-3 bg-white" style={{ height: '3px' }} />
                     </span>
-                    <span>Playing</span>
+                    <span>Pause Lofi</span>
                   </>
                 ) : (
                   <span>Play Lofi</span>

@@ -1,5 +1,5 @@
 import ForestHeader from './components/ForestHeader';
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { motion, AnimatePresence, MotionConfig, useReducedMotion } from 'framer-motion';
 import { SITE_CONTENT } from './data/content';
 import { Navbar } from './components/Navbar';
@@ -12,9 +12,7 @@ import { RecommendationsSection } from './components/RecommendationsSection';
 import { ProductRecsSection } from './components/ProductRecsSection';
 import { WishlistSection } from './components/WishlistSection';
 
-import { GlobalLofiEngine } from './components/GlobalLofiEngine';
 import { Footer } from './components/Footer';
-import { LOFI_PRESETS } from './data/lofiPresets';
 
 const VALID_TABS = ['about', 'products', 'wishlist', 'recommendations', 'creations', 'projects', 'writings', 'quotes', 'home'];
 
@@ -50,11 +48,9 @@ export default function App() {
   }, []);
 
   const [isPlaying, setIsPlaying] = useState(false);
-  const [presetIdx, setPresetIdx] = useState(0);
-  const [isMuted, setIsMuted] = useState(false);
+  const audioRef = useRef(null);
   const [scrollProgress, setScrollProgress] = useState(0);
 
-  // Initialize Dark Mode from localStorage or system preference
   const [isDarkMode, setIsDarkMode] = useState(() => {
     const saved = localStorage.getItem('theme');
     if (saved) return saved === 'dark';
@@ -78,20 +74,15 @@ export default function App() {
   }, []);
 
   const toggleLofi = useCallback(() => {
-    setIsPlaying((prev) => !prev);
+    const track = audioRef.current;
+    if (track.paused) {
+      track.play().catch(() => setIsPlaying(false));
+    } else {
+      track.pause();
+    }
   }, []);
 
-  const stopLofi = useCallback(() => {
-    setIsPlaying(false);
-  }, []);
-
-  const handleNextPreset = useCallback(() => {
-    setPresetIdx((prev) => (prev + 1) % LOFI_PRESETS.length);
-  }, []);
-
-  const toggleMute = useCallback(() => {
-    setIsMuted((prev) => !prev);
-  }, []);
+  const stopLofi = useCallback(() => audioRef.current?.pause(), []);
 
   // Scroll progress bar
   useEffect(() => {
@@ -131,17 +122,8 @@ export default function App() {
       default:
         return (
           <>
-            <ForestHeader isLofiPlaying={isPlaying} stopLofi={stopLofi} />
-            <HeroBento
-              content={SITE_CONTENT}
-              isPlaying={isPlaying}
-              toggleLofi={toggleLofi}
-              presetIdx={presetIdx}
-              handleNextPreset={handleNextPreset}
-              isMuted={isMuted}
-              toggleMute={toggleMute}
-              onNavigate={handleTabChange}
-            />
+            <ForestHeader isPlaying={isPlaying} toggleLofi={toggleLofi} />
+            <HeroBento content={SITE_CONTENT} onNavigate={handleTabChange} />
             <CozyCorner onNavigate={handleTabChange} />
           </>
         );
@@ -152,8 +134,16 @@ export default function App() {
     <MotionConfig reducedMotion="user">
     <div className="relative min-h-screen bg-parchment dark:bg-night-bg text-espresso dark:text-night-text font-sans transition-colors duration-500">
       <a className="skip-link" href="#main-content" onClick={(event) => { event.preventDefault(); document.getElementById("main-content")?.focus(); }}>Skip to content</a>
-      {/* Persistent Global Lofi Web Audio Engine across ALL tabs */}
-      <GlobalLofiEngine isPlaying={isPlaying} presetIdx={presetIdx} isMuted={isMuted} />
+      {/* Keep the same audio element mounted while the active page changes. */}
+      <audio
+        ref={audioRef}
+        src="audio/forest-lofi.mp3"
+        loop
+        preload="none"
+        onPlay={() => setIsPlaying(true)}
+        onPause={() => setIsPlaying(false)}
+        onError={() => setIsPlaying(false)}
+      />
 
       {/* Analog Grain */}
       <div className="analog-grain" aria-hidden="true" />

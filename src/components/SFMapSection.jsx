@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { MapContainer, TileLayer, Marker, Popup, useMap } from 'react-leaflet';
 import L from 'leaflet';
@@ -11,7 +11,10 @@ import { Badge } from './ui/badge';
 // Helper component to programmatically animate/fly map to selected spot
 function MapFlyToController({ spot }) {
   const map = useMap();
+  const previousSpot = useRef(spot);
   useEffect(() => {
+    if (previousSpot.current === spot) return;
+    previousSpot.current = spot;
     if (spot) {
       map.flyTo([spot.lat, spot.lng], 15, {
         duration: 1.5,
@@ -146,9 +149,14 @@ export function SFMapSection() {
         {/* Map Canvas Container */}
         <div className="lg:col-span-7 bg-card dark:bg-night-card rounded-cozy-lg overflow-hidden border border-espresso/10 dark:border-night-border shadow-cozy dark:shadow-dark-cozy h-[320px] sm:h-[440px] lg:h-[540px] relative z-10">
           <MapContainer
-            center={[37.7749, -122.4194]}
-            zoom={12}
-            scrollWheelZoom={false}
+            center={[SF_SPOTS[0].lat, SF_SPOTS[0].lng]}
+            zoom={15}
+            minZoom={10}
+            scrollWheelZoom
+            zoomSnap={0.5}
+            zoomDelta={0.5}
+            wheelPxPerZoomLevel={80}
+            wheelDebounceTime={30}
             className="w-full h-full"
             style={{ background: isDark ? '#1c1714' : '#f7f3ec' }}
           >

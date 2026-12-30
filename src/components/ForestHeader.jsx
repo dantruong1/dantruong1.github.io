@@ -2,13 +2,12 @@ import React, {useEffect,useRef,useState} from 'react';
 import {Pause,Play,Volume2,VolumeX,Maximize2,Minimize2} from 'lucide-react';
 import {paint} from './forest';
 
-export default function ForestHeader({isLofiPlaying,stopLofi}){
- const root=useRef(null),image=useRef(null),surface=useRef(null),sound=useRef(null);
+export default function ForestHeader({isPlaying,toggleLofi}){
+ const root=useRef(null),image=useRef(null),surface=useRef(null);
  const [src,setSrc]=useState('');
  const [playing,setPlaying]=useState(()=>!matchMedia('(prefers-reduced-motion: reduce)').matches);
  const [visible,setVisible]=useState(true);
  const [wide,setWide]=useState(false);
- const [audible,setAudible]=useState(false);
  const [available,setAvailable]=useState(true);
  const elapsed=useRef(0),renderer=useRef(null);
  useEffect(()=>{
@@ -16,23 +15,14 @@ export default function ForestHeader({isLofiPlaying,stopLofi}){
    observer.observe(root.current);
    const change=()=>setWide(document.fullscreenElement===root.current);
    const escape=e=>{if(e.key==='Escape')setWide(false);};
-   const track=sound.current;
-   const background=()=>{
-    if(document.hidden)track.pause();
-   };
-   document.addEventListener('visibilitychange',background);
    document.addEventListener('fullscreenchange',change);
    document.addEventListener('keydown',escape);
    return ()=>{
-    observer.disconnect();track.pause();
-    document.removeEventListener('visibilitychange',background);
+    observer.disconnect();
     document.removeEventListener('fullscreenchange',change);
     document.removeEventListener('keydown',escape);
    };
  },[]);
- useEffect(()=>{
-   if(isLofiPlaying)sound.current.pause();
- },[isLofiPlaying]);
  useEffect(()=>{
    if(!src)return;
    const canvas=surface.current;
@@ -64,15 +54,6 @@ export default function ForestHeader({isLofiPlaying,stopLofi}){
    if(playing)frame=requestAnimationFrame(tick);
    return ()=>{cancelAnimationFrame(frame);resize.disconnect();};
  },[src,playing,visible,available,wide]);
- function toggleSound(){
-   const track=sound.current;
-   if(!track.paused){
-    track.pause();
-    return;
-   }
-   stopLofi();
-   track.play().catch(()=>setAudible(false));
- }
  async function expand(){
    if(document.fullscreenElement)await document.exitFullscreen();
    else if(wide)setWide(false);
@@ -82,13 +63,11 @@ export default function ForestHeader({isLofiPlaying,stopLofi}){
  }
  const controls=[
   ...(available?[[playing?'Pause animation':'Play animation',playing?Pause:Play,()=>setPlaying(v=>!v)]]:[]),
-  [audible?'Pause forest lo-fi':'Play forest lo-fi',audible?Volume2:VolumeX,toggleSound],
+  [isPlaying?'Pause forest lo-fi':'Play forest lo-fi',isPlaying?Volume2:VolumeX,toggleLofi],
   [wide?'Exit fullscreen':'View fullscreen',wide?Minimize2:Maximize2,expand]
  ];
  return <section aria-label="Forest workspace" ref={root}
    className={wide?'fixed inset-0 z-[1000] flex items-center justify-center bg-black':'relative mb-6 overflow-hidden rounded-cozy-lg shadow-cozy'}>
-  <audio ref={sound} src="audio/forest-lofi.mp3" loop preload="none"
-    onPlay={()=>setAudible(true)} onPause={()=>setAudible(false)} onError={()=>setAudible(false)}/>
   <div className={wide?'relative aspect-video w-full max-w-[177.77vh]':'relative aspect-video sm:aspect-[2.7] lg:aspect-[3.55] bg-[#253320]'}>
    <img ref={image} src="images/cozy/forest.webp" srcSet="images/cozy/forest.webp 1440w, images/cozy/forest-4k.webp 3840w"
      sizes={wide?'3840px':'(max-width: 639px) 100vw, (min-width: 1360px) 1296px, 100vw'}

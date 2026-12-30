@@ -25,22 +25,6 @@ export function CardScene({ kind }) {
     {kind === 'quotes' && <><OpenBook/><g className="sprite-sprig"><Plant x={109} y={42}/></g></>}
   </svg>;
 }
-export function CafeScene({ isPlaying }) {
-  return <svg className={`cafe-pixel-scene ${isPlaying ? 'is-playing' : ''}`} viewBox="0 0 240 110" aria-hidden="true" focusable="false" shapeRendering="crispEdges">
-    <path className="cafe-wall" fill="#e9dfcb" d="M0 0h240v110H0z"/>
-    <path fill={wood} d="M16 10h98v69H16z"/><path className="cafe-sky" fill="#c7d5ca" d="M20 14h90v61H20z"/>
-    <path className="cafe-moon" fill="#f5deb0" d="M87 22h10v4h4v10H87z"/>
-    <path fill="#8a9a7b" d="M20 61h12v-8h12v12h14V53h14v8h16v-8h22v22H20z"/>
-    <path fill={wood} d="M62 14h4v61h-4zM20 43h90v4H20zM12 75h106v5H12z"/>
-    <Plant x={127} y={44}/><Books x={177} y={45}/>
-    <path fill="#b48662" d="M0 84h240v8H0z"/><path fill="#8b664e" d="M0 92h240v18H0z"/>
-    <path fill="#d0ae7b" d="M28 76h64v22H28z"/><path fill={ink} d="M34 79h37v15H34z"/>
-    <g className="cafe-record"><path fill="#3f3833" d="M40 77h24v4h5v10h-5v4H40v-4h-5V81h5z"/><path fill="#b8a184" d="M47 81h10v10H47z"/><path fill="#e4c38c" d="M50 84h4v4h-4z"/><path fill="#817366" d="M40 81h4v3h-4z"/></g>
-    <path fill="#e0cba5" d="M78 79h4v10h-4zM70 87h12v3H70z"/>
-    <path fill={cream} d="M157 69h17v14h-17zM174 71h6v9h-6v-3h3v-3h-3zM153 84h26v3h-26z"/>
-    <g className="cafe-steam" fill="#fff5dc"><path d="M160 56h3v4h-3zM163 50h3v5h-3zM169 54h3v6h-3z"/></g>
-  </svg>;
-}
 export function FooterScene() {
   return <svg className="footer-pixel-scene" viewBox="0 0 320 100" aria-hidden="true" focusable="false" shapeRendering="crispEdges">
     <path fill="#b2b894" d="M32 86h256v2H32z"/>

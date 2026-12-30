@@ -37,24 +37,25 @@ test('mobile menu dismisses with Escape, restores focus, and closes after naviga
   await page.keyboard.press('Escape');
   await expect(toggle).toBeFocused();
   await toggle.click();
+  await page.getByRole('button', { name: 'Play Lofi' }).click();
   await page.getByRole('navigation', { name: 'Mobile navigation' }).getByRole('button', { name: 'About', exact: true }).click();
   await expect(page).toHaveURL(/#\/about/);
   await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+  await toggle.click();
+  await page.getByRole('button', { name: 'Pause Lofi' }).click();
+  await expect(page.locator('audio')).toHaveJSProperty('paused', true);
 });
-test('theme persists; audio controls and quote rotation remain usable', async ({ page }) => {
+test('theme persists and Home keeps only the bio and scrapbook above the cozy corner', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('button', { name: 'Toggle theme mode' }).click();
   await expect(page.locator('html')).toHaveClass(/dark/);
   await page.reload();
   await expect(page.locator('html')).toHaveClass(/dark/);
-  await page.getByTitle('Play Lofi', { exact: true }).click();
-  await expect(page.getByTitle('Pause Lofi', { exact: true })).toBeVisible();
-  await page.getByTitle('Mute', { exact: true }).click();
-  await expect(page.getByTitle('Unmute', { exact: true })).toBeVisible();
-  await page.getByTitle('Next Track', { exact: true }).click();
-  await page.getByTitle('Pause Lofi', { exact: true }).click();
-  await page.getByTitle('Rotate favorite quote').click();
-  await expect(page.locator('.hero-intro')).toContainText('favorite saying');
+  await expect(page.locator('.hero-bio')).toBeVisible();
+  await expect(page.locator('.hero-scrapbook')).toBeVisible();
+  await expect(page.locator('main')).not.toContainText(/cozy lofi piano|favorite saying|lofi beats & warm coffee/i);
+  await page.goto('/#/quotes');
+  await expect(page.getByPlaceholder('Search quotes by text, author, or keyword...')).toBeVisible();
 });
 test('home images load and screenshots cover both themes and sizes', async ({ page }) => {
   for (const width of [375, 1440]) {
@@ -106,15 +107,9 @@ test('garden animates, pauses, and respects reduced motion', async ({ page }) =>
   expect(await pixels()).toBe(still);
 });
 
-test('pixel scenes follow playback, theme, keyboard focus, and reduced motion', async ({ page }) => {
+test('pixel scenes follow theme, keyboard focus, and reduced motion', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.goto('/');
-  const record = page.locator('.cafe-record');
-  await expect(record).toHaveCSS('animation-play-state', 'paused');
-  await page.getByTitle('Play Lofi', { exact: true }).click();
-  await expect(record).toHaveCSS('animation-play-state', 'running');
-  await page.getByTitle('Pause Lofi', { exact: true }).click();
-  await expect(record).toHaveCSS('animation-play-state', 'paused');
   await expect(page.locator('.card-pixel-scene')).toHaveCount(6);
   const products = page.locator('.cozy-link--products');
   await page.keyboard.press('Tab');
@@ -128,31 +123,48 @@ test('pixel scenes follow playback, theme, keyboard focus, and reduced motion', 
   await expect(lamp).toHaveCSS('fill', 'rgb(247, 215, 140)');
   await page.goto('/');
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await expect(record).toHaveCSS('animation-name', 'none');
+  await expect(page.locator('.sprite-book').first()).toHaveCSS('transform', 'none');
 });
 
-test('forest lo-fi starts on demand and never overlaps the site player', async ({ page }) => {
+test('the forest loop continues across tabs and the navbar controls the same track', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 950 });
   await page.goto('/');
   const track = page.locator('audio[src="audio/forest-lofi.mp3"]');
-  const play = page.getByRole('button', { name: 'Play forest lo-fi' });
-  const pause = page.getByRole('button', { name: 'Pause forest lo-fi' });
-  const radio = page.getByTitle('Play Lofi', { exact: true });
+  const time = () => track.evaluate(a => a.currentTime);
   await expect(track).toHaveJSProperty('paused', true);
   await expect(track).toHaveJSProperty('loop', true);
-  await play.click();
-  await expect(pause).toBeVisible();
-  await expect.poll(() => track.evaluate(a => a.currentTime)).toBeGreaterThan(0);
-  await pause.click();
-  await expect(track).toHaveJSProperty('paused', true);
-  await radio.click();
-  await expect(page.getByTitle('Pause Lofi', { exact: true })).toBeVisible();
-  await play.click();
-  await expect(radio).toBeVisible();
-  await expect(track).toHaveJSProperty('paused', false);
-  await radio.click();
-  await expect(track).toHaveJSProperty('paused', true);
-  await play.click();
-  await expect(track).toHaveJSProperty('paused', false);
+  await page.getByRole('button', { name: 'Play forest lo-fi' }).click();
+  await expect(page.getByRole('button', { name: 'Pause forest lo-fi' })).toBeVisible();
+  await expect(page.locator('.eq-bar')).toHaveCount(3);
+  await expect.poll(time).toBeGreaterThan(0);
+  const before = await time();
   await page.getByRole('button', { name: 'About', exact: true }).click();
-  await expect(track).toHaveCount(0);
+  await expect(page.locator('main')).toContainText('Quick Facts');
+  await expect(page.locator('audio')).toHaveCount(1);
+  await expect(track).toHaveJSProperty('paused', false);
+  await expect.poll(time).toBeGreaterThan(before);
+  await page.getByRole('button', { name: 'Pause Lofi', exact: true }).click();
+  await expect(track).toHaveJSProperty('paused', true);
+  await page.getByRole('button', { name: 'Play Lofi', exact: true }).click();
+  await page.goBack();
+  await page.getByRole('button', { name: 'Pause forest lo-fi' }).click();
+  await expect(track).toHaveJSProperty('paused', true);
+});
+
+test('wheel zoom changes the SF map scale in both directions without scrolling the page', async ({ page }) => {
+  await page.goto('/#/recommendations');
+  const map = page.locator('.leaflet-container');
+  const scale = () => map.locator('.custom-map-pin').evaluateAll(pins => {
+    const [a, b] = pins.map(pin => pin.getBoundingClientRect());
+    return Math.hypot(a.x - b.x, a.y - b.y);
+  });
+  await map.hover();
+  const initial = await scale();
+  const scrollY = await page.evaluate(() => window.scrollY);
+  await page.mouse.wheel(0, -100);
+  await expect.poll(scale).toBeGreaterThan(initial * 1.1);
+  await expect(map).not.toHaveClass(/leaflet-zoom-anim/);
+  await page.mouse.wheel(0, 100);
+  await expect.poll(scale).toBeLessThan(initial * 1.05);
+  expect(await page.evaluate(() => window.scrollY)).toBe(scrollY);
 });
