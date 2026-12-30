@@ -131,7 +131,7 @@ export default function App() {
       default:
         return (
           <>
-            <ForestHeader />
+            <ForestHeader isLofiPlaying={isPlaying} stopLofi={stopLofi} />
             <HeroBento
               content={SITE_CONTENT}
               isPlaying={isPlaying}

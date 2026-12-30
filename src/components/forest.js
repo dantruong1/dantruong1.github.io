@@ -173,31 +173,3 @@ export function paint(canvas,image){
   dispose(){still.canvas.width=0;for(const leaf of leaves)leaf.img.width=0;}
  };
 }
-
-// A filtered noise bed and two narrow resonances make a soft wind whistle.
-export function breeze(){
- const audio=new AudioContext();
- const noise=audio.createBuffer(1,audio.sampleRate*4,audio.sampleRate);
- const values=noise.getChannelData(0);
- for(let i=0;i<values.length;i++)values[i]=2*Math.random()-1;
- const source=audio.createBufferSource();
- source.buffer=noise;source.loop=true;
- const master=audio.createGain();
- master.gain.value=0;
- for(const [hz,q,volume] of [[280,.65,.58],[810,24,.09],[1250,33,.034]]){
-  const filter=audio.createBiquadFilter(),level=audio.createGain();
-  filter.type='bandpass';filter.frequency.value=hz;filter.Q.value=q;
-  level.gain.value=volume;
-  source.connect(filter).connect(level).connect(master);
-  const wave=audio.createOscillator(),depth=audio.createGain();
-  wave.frequency.value=.064+hz*.000052;depth.gain.value=hz*.16;
-  wave.connect(depth).connect(filter.frequency);wave.start();
- }
- const swell=audio.createOscillator(),amount=audio.createGain();
- swell.frequency.value=.135;amount.gain.value=.09;
- const output=audio.createGain();
- master.connect(output).connect(audio.destination);
- output.gain.value=.21;swell.connect(amount).connect(output.gain);
- swell.start();source.start();master.gain.setTargetAtTime(1,audio.currentTime,.4);
- return {audio,stop(){master.gain.setTargetAtTime(0,audio.currentTime,.045);setTimeout(()=>audio.close(),240);}};
-}

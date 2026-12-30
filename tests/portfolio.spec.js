@@ -130,3 +130,29 @@ test('pixel scenes follow playback, theme, keyboard focus, and reduced motion', 
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await expect(record).toHaveCSS('animation-name', 'none');
 });
+
+test('forest lo-fi starts on demand and never overlaps the site player', async ({ page }) => {
+  await page.goto('/');
+  const track = page.locator('audio[src="audio/forest-lofi.mp3"]');
+  const play = page.getByRole('button', { name: 'Play forest lo-fi' });
+  const pause = page.getByRole('button', { name: 'Pause forest lo-fi' });
+  const radio = page.getByTitle('Play Lofi', { exact: true });
+  await expect(track).toHaveJSProperty('paused', true);
+  await expect(track).toHaveJSProperty('loop', true);
+  await play.click();
+  await expect(pause).toBeVisible();
+  await expect.poll(() => track.evaluate(a => a.currentTime)).toBeGreaterThan(0);
+  await pause.click();
+  await expect(track).toHaveJSProperty('paused', true);
+  await radio.click();
+  await expect(page.getByTitle('Pause Lofi', { exact: true })).toBeVisible();
+  await play.click();
+  await expect(radio).toBeVisible();
+  await expect(track).toHaveJSProperty('paused', false);
+  await radio.click();
+  await expect(track).toHaveJSProperty('paused', true);
+  await play.click();
+  await expect(track).toHaveJSProperty('paused', false);
+  await page.getByRole('button', { name: 'About', exact: true }).click();
+  await expect(track).toHaveCount(0);
+});
